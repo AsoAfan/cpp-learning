@@ -17,8 +17,8 @@ This is the single source of truth for progress. It is updated after every lesso
 | # | Lesson | Status | Prerequisites | Project milestone |
 |---|--------|--------|---------------|-------------------|
 | 01 | Getting Started: the compilation model, first program, intro to CMake | ✅ Completed | none | `VisionKit` skeleton builds & runs |
-| 02 | Variables, Types, and the Memory Model | ⬜ | 01 | Typed config/values in VisionKit |
-| 03 | References and Pointers | ⬜ | 02 | Pass data without copying |
+| 02 | Variables, Types, and the Memory Model | ✅ Completed | 01 | Typed config/values in VisionKit |
+| 03 | References and Pointers | 🔄 In Progress | 02 | Pass data without copying |
 | 04 | const Correctness | ⬜ | 03 | const-correct interfaces |
 | 05 | Functions, Headers & Translation Units | ⬜ | 02 | Split VisionKit into headers + sources |
 | 06 | **CMake Deep Dive** — targets, libraries, linking, build types, `find_package` | ⬜ | 05 | VisionKit as a library target + executable |
@@ -79,13 +79,15 @@ This is the single source of truth for progress. It is updated after every lesso
 
 ## Completed Projects
 
-- **VisionKit skeleton** (Lesson 01, 2026-06-28) — CMake project, C++17, `-Wall -Wextra`, prints startup banner. Builds clean and runs. _Polish pending: README + .gitignore content._
+- **VisionKit skeleton** (Lesson 01, 2026-06-28) — CMake project, C++17, `-Wall -Wextra`, prints startup banner. Builds clean and runs. _README build commands deferred to Lesson 06 (CMake)._
+- **VisionKit typed config** (Lesson 02, 2026-06-29) — `constexpr` version constants; image-spec report with fixed-width types and overflow-safe `size_t` byte math.
 
 ## Milestones
 
 - **2026-06-28** — Toolchain verified; roadmap created.
 - **2026-06-28** — Lesson 01 completed; VisionKit skeleton builds & runs. Dedicated CMake lesson (06) added to syllabus.
+- **2026-06-29** — Lesson 02 completed; types, memory model, overflow, normalization. VisionKit gains typed config.
 
 ## Suggested Next Lesson
 
-➡️ **Lesson 02 — Variables, Types, and the Memory Model**, after the two small Lesson 01 polish items (README + .gitignore) are filled in.
+➡️ **Lesson 03 — References and Pointers** (how to refer to data without copying it — the gateway to C++ memory and the foundation of every OpenCV `cv::Mat`).
