@@ -10,6 +10,9 @@ Teach me exactly as an experienced senior engineer would teach a junior engineer
 
 Always optimize for deep understanding instead of speed.
 
+
+push changes at the end of every lesson to the git
+
 ---
 
 # Lesson Documentation

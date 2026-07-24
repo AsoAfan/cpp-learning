@@ -2,7 +2,7 @@
 
 **A1 — The three parameter styles.**
 
-- `void setFirstByValue(std::vector<std::uint8_t> buf)` : this does copy the value passed to it with a new reference completly different and independent from passed value, which means if it's $4 \text{bytes}$ it will occupy another $4 \text{bytes}$ and this is the default
+- `void setFirstByValue(std::vector<std::uint8_t> buf)` : this copies the value passed to it with a new reference occupying additional space in memory  and this is the default
 
 - `void setFirstByValue(std::vector<std::uint8_t>& buf)`: this does not copy the value into the function, it just creates a new reference for passed value, this means changs inside the function effects the variable passed to
 
@@ -96,4 +96,11 @@ this is protects the function from touching the reference passed into it
 > Not undrestand C1 
 
 **C2 — When is a reference slower?**
-it's slower for primitives such as int, we use it for vector so it is not explodes our memory with a copy 
+it's slower for primitives such as int, we use it for vector so it is not explodes our memory with a copy, when the size gets larger Mb for example.
+
+## D. Conceptual Questions (own words)
+
+1. a reference can not be null, but for pointer has nulptr.
+2. it will give random value each time, pointers can cause segfault in later instructions.
+3. one is that the passed value never be copied, and the passed reference never be changed.
+4. use pointer when the parameter is optional, and reference when required
