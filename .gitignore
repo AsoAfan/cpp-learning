@@ -1,1 +1,57 @@
+# ─────────────────────────────────────────────────────────────
+#  C++ for CV/AI — repository ignore rules
+#  Goal: never commit anything a compiler can regenerate.
+# ─────────────────────────────────────────────────────────────
+
+# Editors / IDEs
 .vscode/
+.idea/
+*.swp
+*~
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# CMake out-of-source build directories (anywhere in the tree)
+build/
+build-*/
+cmake-build-*/
+**/build/
+**/build-*/
+
+# CMake files if ever generated in-tree (they shouldn't be)
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+
+# Compiled objects, libraries, executables
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.lib
+*.exe
+
+# Compiler intermediates from the "four stages" exercises (Lesson 01)
+*.i
+*.ii
+*.s
+*.out
+a.out
+*.gch
+*.pch
+
+# ── Scratch playgrounds ──────────────────────────────────────
+# Keep only sources & notes; drop every compiled experiment
+# (this also catches extensionless binaries like `hello`, `main`).
+projects/lesson-*-playground/*
+!projects/lesson-*-playground/*.cpp
+!projects/lesson-*-playground/*.hpp
+!projects/lesson-*-playground/*.h
+!projects/lesson-*-playground/*.cc
+!projects/lesson-*-playground/*.md
+!projects/lesson-*-playground/CMakeLists.txt

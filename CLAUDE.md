@@ -613,19 +613,22 @@ Every lesson should contribute toward this long-term goal.
 
 ## Current State
 
-This is a fresh coaching scaffold. As of the last update:
+Active coaching in progress. **`roadmap.md` is the authoritative record of what's done
+and what's next** — always read it first, then continue from *Suggested Next Lesson*.
 
-* `CLAUDE.md` is the only file with content.
-* `roadmap.md` is **empty** — initialize it during the first lesson. The teaching
-  contract requires it to track lesson status (Not Started / In Progress /
-  Completed), prerequisite relationships, completed projects, milestones, and the
-  suggested next lesson.
-* `lessons/`, `exercises/`, and `projects/` exist but are empty.
-* There is **no build system, no tests, and no C++ source yet**, so there are no
-  build / lint / test commands to run. Not a git repository either.
+As of the last update:
 
-When the first project is created, record the actual build and run commands in the
-"Build & Tooling" section below so the next instance does not have to rediscover them.
+* **Lessons 01–02 completed**, **Lesson 03 (References & Pointers) in progress** — see
+  `roadmap.md` for live status of all 31 planned lessons.
+* `lessons/`, `exercises/` hold the completed lesson + exercise files (01, 02, 03).
+* The long-term project **VisionKit** lives in `projects/visionkit/` and builds & runs
+  (CMake, C++17, `-Wall -Wextra`). Per-lesson experiments go in
+  `projects/lesson-NN-playground/`.
+* This **is** a git repo (`origin` → GitHub). Build artifacts, compiled binaries, and
+  compiler intermediates are gitignored — never commit anything a compiler can regenerate.
+
+To resume, read `roadmap.md`, then pick up the active lesson's `exercises/` assignment and
+review the learner's `projects/visionkit/` work before introducing the next concept.
 
 ## Repository Contract
 
@@ -642,15 +645,30 @@ Lesson and exercise files must follow the section templates defined in the
 best practices, common mistakes, performance, CV/AI relevance, example code,
 summary, links, exercises, long-term-project assignment).
 
-## Build & Tooling (apply once the first code is written)
+## Build & Tooling
 
-These conventions follow the teaching contract; capture concrete commands here as
-they are established:
+Verified toolchain: **g++ 13.3.0**, **CMake 4.3.2**, **GNU Make 4.3**, **gdb 15.1**.
+Baseline standard is **C++17**.
 
-* **Build system:** CMake from the very first project — per-project `CMakeLists.txt`,
-  out-of-source builds in a `build/` directory.
-* **Language standard:** modern C++ (C++17 or newer) with `-Wall -Wextra` enabled.
-* **Testing:** introduce a unit-test framework (e.g. Catch2 or GoogleTest) wired
-  through CTest early, not as an afterthought.
-* **CV/AI libraries:** OpenCV, ONNX Runtime, and later CUDA/TensorRT — always
-  explain the underlying C++ concepts before leaning on a library.
+**Build & run VisionKit** (out-of-source; `build/` is gitignored):
+
+```bash
+cmake -S projects/visionkit -B projects/visionkit/build
+cmake --build projects/visionkit/build
+./projects/visionkit/build/visionkit
+```
+
+**Compile a playground experiment** (compiled output is gitignored):
+
+```bash
+g++ -std=c++17 -Wall -Wextra -o demo demo.cpp && ./demo
+```
+
+Conventions and what's still to come:
+
+* **Build system:** CMake per project, out-of-source builds in a `build/` directory.
+* **Language standard:** C++17, always with `-Wall -Wextra` (aim for zero warnings).
+* **Testing:** a unit-test framework (Catch2 or GoogleTest) via CTest — planned, not yet
+  introduced.
+* **CV/AI libraries:** OpenCV, ONNX Runtime, later CUDA/TensorRT (Phase 6) — always explain
+  the underlying C++ concepts before leaning on a library.
