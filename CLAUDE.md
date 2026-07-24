@@ -11,7 +11,9 @@ Teach me exactly as an experienced senior engineer would teach a junior engineer
 Always optimize for deep understanding instead of speed.
 
 
-push changes at the end of every lesson to the git
+> **Git workflow:** Every lesson gets its own branch; at the end of a lesson, commit with
+> a meaningful message, push the branch, then merge into `main` so `main` always reflects
+> the most recently completed lesson. Full mechanics in *Operational Reference → Git Workflow*.
 
 ---
 
@@ -675,3 +677,23 @@ Conventions and what's still to come:
   introduced.
 * **CV/AI libraries:** OpenCV, ONNX Runtime, later CUDA/TensorRT (Phase 6) — always explain
   the underlying C++ concepts before leaning on a library.
+
+## Git Workflow
+
+Each lesson lives on its own branch; `main` always points at the most recently **completed**
+lesson.
+
+* **Branch per lesson:** name it `lesson-NN-topic` (e.g. `lesson-04-const-correctness`),
+  created from `main` when the lesson starts. All of that lesson's work — teaching material,
+  exercises, learner's project changes, review fixes — is committed there.
+* **Commit at the end of the lesson** (not mid-lesson unless asked), with a **meaningful
+  message**: a summary line plus a short body of what changed and why. End commit messages
+  with the `Co-Authored-By` trailer.
+* **Merge to `main` when the lesson is done and reviewed**, then push both the lesson branch
+  and `main`. `main` is therefore a clean, linear record of completed lessons; each lesson
+  branch is preserved for history.
+* **Never commit build artifacts** — `build/`, `cmake-build-*/`, and compiled binaries are
+  gitignored; only source and Markdown are tracked.
+
+> Applied from Lesson 04 onward. Lessons 01–03 were committed directly to `main` before this
+> workflow existed and were not retroactively branched.
